@@ -2,6 +2,7 @@ import express from "express";
 import OpenAI from "openai";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
+import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -34,7 +35,12 @@ async function enviarLead(texto) {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
+app.use(cors({
+  origin: [
+    "https://www.lslegal.es",
+    "https://lslegal.es"
+  ]
+}));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
